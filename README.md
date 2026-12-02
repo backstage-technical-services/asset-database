@@ -41,3 +41,10 @@ Run `scripts/site.sh manage migrate` to apply the database migrations.
 ### Creating an account
 Create the first admin account by running `scripts/site.sh manage createsuperuser` and following the prompts.
 
+## Deploying
+Merging to `main` builds the image for `amd64` and `arm64` and pushes it to the `backstage-asset-database` ECR
+repository, tagged with the commit SHA. The workflow then sets the new tag in
+[eks-k8s](https://github.com/backstage-technical-services/eks-k8s)'s
+`sites/asset-database/overlays/prod/kustomization.yaml` and pushes it to `main`, where Argo CD deploys it. It pushes
+with a deploy key on eks-k8s, whose private key is the `EKS_K8S_DEPLOY_KEY` Actions secret.
+

@@ -10,6 +10,9 @@ on:
       - .github/*.yml
       - .github/*.md
 
+concurrency:
+  group: deploy
+
 env:
   ECR_URL: ${{ vars.ECR_BASE_URL }}/backstage-asset-database
 

@@ -181,6 +181,7 @@ class Repair(models.Model):
 class TestingMachine(models.Model):
     serial_number = models.CharField(max_length=10, unique=True)
     last_imported_record_time = models.DateTimeField(null=True, blank=True)
+    note = models.TextField(null=True, blank=True)
 
     def __str__(self):
         return str(self.serial_number) + ": " + str(self.last_imported_record_time)

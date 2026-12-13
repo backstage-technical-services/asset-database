@@ -16,5 +16,5 @@ class Migration(migrations.Migration):
     ]
 
     operations = [
-        migrations.RunPython(create_pat_testers)
+        migrations.RunPython(create_pat_testers, migrations.RunPython.noop)
     ]

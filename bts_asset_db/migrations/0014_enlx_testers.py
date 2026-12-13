@@ -6,8 +6,8 @@ from django.db import migrations
 def create_pat_testers(apps, schema_editor):
     TestingMachine = apps.get_model('bts_asset_db', 'TestingMachine')
 
-    TestingMachine(serial_number="48R-0034").save()
-    TestingMachine(serial_number="23L-1230").save()
+    TestingMachine.objects.get_or_create(serial_number="48R-0034")
+    TestingMachine.objects.get_or_create(serial_number="23L-1230")
 
 class Migration(migrations.Migration):
 
